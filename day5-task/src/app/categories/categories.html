@@ -1,0 +1,25 @@
+<section class="categories-page">
+  <div class="page-header">
+    <h1>Product Categories</h1>
+    <p>Browse ElectroShop departments and discover the right tech for you.</p>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-box" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Loading categories, please wait...</p>
+    </div>
+  } @else {
+    <div class="categories-grid">
+      @for (category of categories(); track category.id) {
+        <div class="category-card">
+          <img [src]="category.image" [alt]="category.name" class="category-image" />
+          <h2>{{ category.name }}</h2>
+          <p class="category-description">{{ category.description }}</p>
+          <span class="item-count">{{ category.itemCount }} Products</span>
+          <a routerLink="/products" class="browse-link">Browse Products &rarr;</a>
+        </div>
+      }
+    </div>
+  }
+</section>

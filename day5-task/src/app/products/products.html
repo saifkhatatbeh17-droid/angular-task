@@ -1,0 +1,43 @@
+<section class="products-page">
+  <div class="page-header">
+    <h1>Our Products</h1>
+    <p>Explore all available electronics and accessories at ElectroShop.</p>
+  </div>
+
+  <div class="products-grid">
+    @for (product of products; track product.id) {
+      <div
+        class="product-card"
+        [ngClass]="{
+          'available-card': product.isAvailable,
+          'unavailable-card': !product.isAvailable,
+          'discount-card': product.discount > 0
+        }"
+      >
+        @if (product.discount > 0) {
+          <span class="discount-tag">{{ product.discount }}% OFF</span>
+        }
+
+        <img [src]="product.image" [alt]="product.name" class="product-image" />
+
+        <div class="card-body">
+          <span class="category-badge">{{ product.category }}</span>
+          <h2 class="product-name">{{ product.name }}</h2>
+          <p class="product-price">{{ product.price }} JD</p>
+
+          @if (product.isAvailable) {
+            <p class="status status-available">Available</p>
+          } @else {
+            <p class="status status-out">Out of Stock</p>
+          }
+
+          @if (product.discount > 0) {
+            <p class="discount-text">Special Offer ({{ product.discount }}% OFF)</p>
+          }
+        </div>
+
+        <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+      </div>
+    }
+  </div>
+</section>

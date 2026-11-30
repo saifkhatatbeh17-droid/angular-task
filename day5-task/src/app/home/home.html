@@ -1,0 +1,60 @@
+<div class="home-container">
+  <!-- Hero Section: Store Name, Logo, Welcome Message, Description & Navigation Links -->
+  <section class="hero">
+    <div class="hero-logo-box">
+      <img src="images/logo.svg" alt="ElectroShop Logo" class="hero-logo" />
+      <span class="store-badge">{{ storeName }}</span>
+    </div>
+
+    <h1>{{ welcomeMessage }}</h1>
+    <p class="description">{{ storeDescription }}</p>
+
+    <div class="hero-actions">
+      <a routerLink="/products" class="btn btn-primary">Browse All Products</a>
+      <a routerLink="/categories" class="btn btn-secondary">Explore Categories</a>
+    </div>
+  </section>
+
+  <section class="promo-section">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <span class="promo-tag">LIMITED TIME DEALS</span>
+        <h2>Special Offers — Save Up to 20% OFF!</h2>
+        <p>
+          Upgrade your setup today with exclusive discounts on selected laptops, smart watches,
+          headphones, and gaming accessories.
+        </p>
+      </div>
+      <a routerLink="/products" class="btn btn-promo">Shop Deals Now</a>
+    </div>
+
+    <div class="offers-grid">
+      @for (offer of specialOffers; track offer.id) {
+        <div class="offer-card">
+          <span class="discount-badge">-{{ offer.discount }}% OFF</span>
+          <img [src]="offer.image" [alt]="offer.name" />
+          <h3>{{ offer.name }}</h3>
+          <p class="offer-category">{{ offer.category }}</p>
+          <div class="offer-pricing">
+            <span class="old-price">{{ offer.price }} JD</span>
+            <span class="new-price">{{ getDiscountedPrice(offer) }} JD</span>
+          </div>
+          <a [routerLink]="['/products', offer.id]" class="offer-link">View Offer Details &rarr;</a>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="quick-links-section">
+    <div class="quick-card">
+      <h3>All Products</h3>
+      <p>Discover our full catalog of laptops, smartphones, monitors, keyboards, and more.</p>
+      <a routerLink="/products" class="text-link">Go to Products &rarr;</a>
+    </div>
+    <div class="quick-card">
+      <h3>Product Categories</h3>
+      <p>Navigate quickly through organized tech categories tailored to your needs.</p>
+      <a routerLink="/categories" class="text-link">Go to Categories &rarr;</a>
+    </div>
+  </section>
+</div>

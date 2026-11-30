@@ -1,0 +1,35 @@
+<header class="navbar-wrapper">
+  <nav class="navbar">
+    <a routerLink="/" class="brand">
+      <img src="images/logo.svg" alt="ElectroShop Logo" class="brand-logo" />
+      <span class="brand-name">{{ storeName }}</span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [class.active]="isHomeAlias()"
+        >
+          Home
+        </a>
+      </li>
+      <li>
+        <a routerLink="/products" routerLinkActive="active">Products</a>
+      </li>
+      <li>
+        <a routerLink="/categories" routerLinkActive="active">Categories</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 <strong>ElectroShop</strong> — Amman, Jordan. All rights reserved.</p>
+</footer>
