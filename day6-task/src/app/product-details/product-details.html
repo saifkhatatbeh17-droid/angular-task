@@ -1,0 +1,65 @@
+<section class="details-wrapper">
+  @if (product(); as currentProduct) {
+    <div class="details-card">
+      <div class="image-panel">
+        <img [src]="currentProduct.image" [alt]="currentProduct.name" />
+      </div>
+
+      <div class="info-panel">
+        <span class="category-chip">{{ currentProduct.category }}</span>
+        <h1>{{ currentProduct.name }}</h1>
+        <p class="description">{{ currentProduct.description }}</p>
+
+        <div class="details-list">
+          <div class="detail-row">
+            <span class="label">Price:</span>
+            <span class="value price-value">
+              @if (currentProduct.discount > 0) {
+                <span class="original-price">{{ currentProduct.price }} JD</span>
+                <span class="discounted-price">{{ getFinalPrice(currentProduct) }} JD</span>
+              } @else {
+                <span>{{ currentProduct.price }} JD</span>
+              }
+            </span>
+          </div>
+
+          <div class="detail-row">
+            <span class="label">Category:</span>
+            <span class="value">{{ currentProduct.category }}</span>
+          </div>
+
+          <div class="detail-row">
+            <span class="label">Availability Status:</span>
+            @if (currentProduct.isAvailable) {
+              <span class="status-badge available">Available (In Stock)</span>
+            } @else {
+              <span class="status-badge unavailable">Out of Stock</span>
+            }
+          </div>
+
+          <div class="detail-row">
+            <span class="label">Discount:</span>
+            @if (currentProduct.discount > 0) {
+              <span class="discount-badge">{{ currentProduct.discount }}% OFF</span>
+            } @else {
+              <span class="value muted">No Discount (0%)</span>
+            }
+          </div>
+        </div>
+
+        <div class="actions">
+          <a routerLink="/products" class="back-btn">&larr; Back to Products</a>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found-product">
+      <h2>Product Not Found</h2>
+      <p>
+        Sorry, we could not find any product matching ID
+        <strong>"{{ requestedId() }}"</strong>. Please check the product link or browse our catalog.
+      </p>
+      <a routerLink="/products" class="back-btn">&larr; Back to Products</a>
+    </div>
+  }
+</section>

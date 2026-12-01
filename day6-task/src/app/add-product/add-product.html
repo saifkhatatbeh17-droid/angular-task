@@ -1,0 +1,107 @@
+<section class="add-product-wrapper">
+  <div class="form-card">
+    <div class="form-header">
+      <h1>Add New Product</h1>
+      <p>Enter product details below to add a new item to the ElectroShop catalog.</p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-banner" role="alert">{{ errorMessage }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()" #productForm="ngForm" class="product-form">
+      <div class="form-group">
+        <label for="name">Product Name *</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          [(ngModel)]="name"
+          required
+          placeholder="e.g., Wireless Mechanical Keyboard"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="3"
+          [(ngModel)]="description"
+          required
+          placeholder="Write a short description of the product..."
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price">Price (JD) *</label>
+          <input
+            id="price"
+            name="price"
+            type="number"
+            min="0"
+            step="1"
+            [(ngModel)]="price"
+            required
+            placeholder="e.g., 250"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="discount">Discount (%)</label>
+          <input
+            id="discount"
+            name="discount"
+            type="number"
+            min="0"
+            max="100"
+            [(ngModel)]="discount"
+            placeholder="0"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" name="category" [(ngModel)]="category" required>
+            @for (cat of categories; track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Image URL *</label>
+          <input
+            id="image"
+            name="image"
+            type="text"
+            [(ngModel)]="image"
+            required
+            placeholder="images/laptop.svg"
+          />
+        </div>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label" for="isAvailable">
+          <input
+            id="isAvailable"
+            name="isAvailable"
+            type="checkbox"
+            [(ngModel)]="isAvailable"
+          />
+          <span>Available in Stock</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">Add Product</button>
+        <a routerLink="/products" class="cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>

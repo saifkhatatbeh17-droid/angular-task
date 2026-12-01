@@ -1,0 +1,203 @@
+.products-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  color: #111827;
+}
+
+.page-header p {
+  margin: 0;
+  color: #4b5563;
+}
+
+.add-product-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #15803d;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.add-product-btn:hover {
+  background-color: #166534;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.available-card {
+  border-color: #bfdbfe;
+}
+
+.unavailable-card {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.discount-card {
+  background-color: #fffdf9;
+}
+
+.discount-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #ea580c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.product-image {
+  width: 100%;
+  height: 125px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.card-body {
+  margin-bottom: 14px;
+}
+
+.category-badge {
+  display: inline-block;
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.product-name {
+  margin: 4px 0 8px;
+  font-size: 19px;
+  color: #1f2937;
+}
+
+.product-price {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.status {
+  margin: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-available {
+  color: #15803d;
+}
+
+.status-out {
+  color: #dc2626;
+}
+
+.discount-text {
+  margin: 6px 0 0;
+  color: #ea580c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.details-btn {
+  flex: 1;
+  display: inline-block;
+  padding: 10px 12px;
+  background-color: #1a73e8;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.details-btn:hover {
+  background-color: #1557b0;
+}
+
+.delete-btn {
+  padding: 10px 14px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+  color: #1f2937;
+}
+
+.empty-state p {
+  margin: 0 0 18px;
+  color: #4b5563;
+}
