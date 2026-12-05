@@ -1,0 +1,51 @@
+<h1>Browse by Category</h1>
+
+<div class="categories-bar">
+  @for (category of categories; track category) {
+    <button
+      class="cat-btn"
+      [ngClass]="{ 'active-category': selectedCategory === category }"
+      (click)="selectCategory(category)"
+    >
+      {{ category | titlecase }} ({{ getCategoryCount(category) }})
+    </button>
+  }
+</div>
+
+<div class="category-message">
+  @switch (selectedCategory) {
+    @case ('laptops') {
+      <p>Explore our latest laptops and notebooks.</p>
+    }
+    @case ('smartphones') {
+      <p>Explore our latest smartphones and tablets.</p>
+    }
+    @case ('gaming') {
+      <p>Discover gaming products.</p>
+    }
+    @case ('accessories') {
+      <p>Find accessories for your devices.</p>
+    }
+    @case ('home appliances') {
+      <p>Explore home appliances.</p>
+    }
+    @default {
+      <p>Browse our products in this category.</p>
+    }
+  }
+</div>
+
+@if (filteredProducts.length === 0) {
+  <p class="empty-msg">No products are available in {{ selectedCategory | titlecase }}.</p>
+} @else {
+  <div class="products-grid">
+    @for (product of filteredProducts; track product.id) {
+      <div class="product-card">
+        <img [src]="product.image" [alt]="product.name" />
+        <h3>{{ product.name | titlecase }}</h3>
+        <p class="price">{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+        <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+      </div>
+    }
+  </div>
+}

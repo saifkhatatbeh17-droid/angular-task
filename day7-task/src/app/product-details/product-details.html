@@ -1,0 +1,30 @@
+@if (product) {
+  <div class="details-card">
+    <img [src]="product.image" [alt]="product.name" />
+
+    <h1>{{ product.name | titlecase }}</h1>
+    <p class="category">Category: {{ product.category | titlecase }}</p>
+    <p class="desc">{{ product.description | slice:0:120 }}</p>
+
+    <div class="price-box">
+      <p>Original Price: <strong>{{ product.price | currency:'JOD':'code':'1.2-2' }}</strong></p>
+      <p>Discount: <strong>{{ product.discount | percent }}</strong></p>
+      <p>You Save: <strong>{{ savings | number:'1.2-2' }} JOD</strong></p>
+      <p class="final-price">Final Price: <strong>{{ finalPrice | currency:'JOD':'code':'1.2-2' }}</strong></p>
+    </div>
+
+    @if (product.isAvailable) {
+      <p class="available">Status: Available</p>
+    } @else {
+      <p class="out">Status: Out of Stock</p>
+    }
+
+    <a routerLink="/products" class="btn">Back to Products</a>
+  </div>
+} @else {
+  <div class="not-found">
+    <h2>Product Not Found</h2>
+    <p>Sorry, this product does not exist.</p>
+    <a routerLink="/products" class="btn">Back to Products</a>
+  </div>
+}

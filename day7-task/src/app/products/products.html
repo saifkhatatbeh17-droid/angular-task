@@ -1,0 +1,43 @@
+<h1>All Products</h1>
+
+<div class="products-grid">
+  @for (product of products; track product.id) {
+    <div
+      class="product-card"
+      [ngClass]="{
+        'available-card': product.isAvailable,
+        'unavailable-card': !product.isAvailable,
+        'discount-card': product.discount > 0
+      }"
+    >
+      <img [src]="product.image" [alt]="product.name" />
+
+      <h3>{{ product.name | uppercase }}</h3>
+      <p class="category">{{ product.category | titlecase }}</p>
+      <p class="desc">{{ product.description | slice:0:60 }}...</p>
+
+      <p class="price">Price: {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+      <p class="final-num">Final: {{ getFinalPrice(product) | number:'1.2-2' }} JOD</p>
+
+      @if (product.isAvailable) {
+        <p class="status-available">Available</p>
+      } @else {
+        <p class="status-out">Out of Stock</p>
+      }
+
+      @if (product.discount > 0) {
+        <p
+          class="discount-label"
+          [ngClass]="{
+            'high-discount': product.discount >= 0.2,
+            'normal-discount': product.discount < 0.2
+          }"
+        >
+          Special Offer: {{ product.discount | percent }} OFF
+        </p>
+      }
+
+      <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+    </div>
+  }
+</div>
