@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Product } from '../models/product.model';
-import { ProductService } from '../services/product.service';
+import { CategoryOption, ProductService } from '../services/product.service';
+import { CartService } from '../services/cart.service';
 
 @Component({
   selector: 'app-categories',
@@ -9,32 +10,49 @@ import { ProductService } from '../services/product.service';
   styleUrl: './categories.css',
 })
 export class CategoriesComponent implements OnInit {
-  categories: string[] = [
-    'laptops',
-    'smartphones',
-    'accessories',
-    'gaming',
-    'home appliances',
-    'cameras',
-  ];
-
-  allProducts: Product[] = [];
+  categories: CategoryOption[] = [];
   selectedCategory = 'laptops';
   filteredProducts: Product[] = [];
+  isLoading = true;
+  errorMessage = '';
 
-  constructor(private productService: ProductService) {}
+  constructor(
+    private productService: ProductService,
+    private cartService: CartService,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.categories = this.productService.electronicsCategories;
+  }
 
   ngOnInit(): void {
-    this.allProducts = this.productService.getProducts();
     this.selectCategory(this.selectedCategory);
   }
 
-  selectCategory(category: string): void {
-    this.selectedCategory = category;
-    this.filteredProducts = this.allProducts.filter((p) => p.category === category);
+  selectCategory(categorySlug: string): void {
+    this.selectedCategory = categorySlug;
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.productService.getProductsByCategory(categorySlug).subscribe({
+      next: (products) => {
+        this.filteredProducts = products;
+        this.isLoading = false;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.errorMessage = 'Failed to load products for this category.';
+        this.filteredProducts = [];
+        this.isLoading = false;
+        this.cdr.markForCheck();
+      },
+    });
   }
 
-  getCategoryCount(category: string): number {
-    return this.allProducts.filter((p) => p.category === category).length;
+  getFinalPrice(product: Product): number {
+    return this.productService.getFinalPrice(product);
+  }
+
+  addToCart(product: Product): void {
+    this.cartService.addToCart(product, 1);
   }
 }

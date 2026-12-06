@@ -1,0 +1,57 @@
+.confirmation-card,
+.no-order {
+  background: white;
+  padding: 28px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.success-banner {
+  background: #d1e7dd;
+  color: #0f5132;
+  padding: 16px 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.success-banner h1 {
+  margin: 0 0 6px;
+}
+
+.success-banner p {
+  margin: 0;
+}
+
+.confirmation-details p {
+  margin: 8px 0;
+}
+
+.ordered-items {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 18px;
+}
+
+.ordered-items li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.confirmation-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: #1a73e8;
+  color: white;
+  border-radius: 4px;
+}

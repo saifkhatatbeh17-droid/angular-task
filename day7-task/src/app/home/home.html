@@ -18,15 +18,30 @@
   </div>
 </div>
 
-<h2>Featured Products</h2>
-<div class="products-grid">
-  @for (product of products | slice:0:4; track product.id) {
-    <div class="card">
-      <img [src]="product.image" [alt]="product.name" />
-      <h3>{{ product.name | titlecase }}</h3>
-      <p class="price">{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
-      <p class="discount">Discount: {{ product.discount | percent }}</p>
-      <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
-    </div>
-  }
-</div>
+<h2>Featured Electronics</h2>
+
+@if (isLoading) {
+  <p class="loading-msg">Loading electronics catalog...</p>
+} @else if (errorMessage) {
+  <p class="error-msg">{{ errorMessage }}</p>
+} @else {
+  <div class="products-grid">
+    @for (product of products | slice:0:4; track product.id) {
+      <div class="card">
+        <img [src]="product.thumbnail" [alt]="product.title" />
+        <h3>{{ product.title | titlecase }}</h3>
+        <p class="brand">{{ product.brand || 'Electronics' }} · {{ product.category | titlecase }}</p>
+        <p class="price">{{ getFinalPrice(product) | currency:'USD':'symbol':'1.2-2' }}</p>
+        @if (product.discountPercentage > 0) {
+          <p class="discount">Discount: {{ product.discountPercentage | number:'1.0-1' }}% OFF</p>
+        }
+        <div class="card-actions">
+          <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+          <button type="button" class="btn btn-cart" (click)="addToCart(product)" [disabled]="product.stock === 0">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}

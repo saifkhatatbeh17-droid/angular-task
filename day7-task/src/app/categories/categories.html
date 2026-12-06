@@ -1,13 +1,14 @@
 <h1>Browse by Category</h1>
 
 <div class="categories-bar">
-  @for (category of categories; track category) {
+  @for (category of categories; track category.slug) {
     <button
+      type="button"
       class="cat-btn"
-      [ngClass]="{ 'active-category': selectedCategory === category }"
-      (click)="selectCategory(category)"
+      [ngClass]="{ 'active-category': selectedCategory === category.slug }"
+      (click)="selectCategory(category.slug)"
     >
-      {{ category | titlecase }} ({{ getCategoryCount(category) }})
+      {{ category.label }}
     </button>
   }
 </div>
@@ -18,33 +19,48 @@
       <p>Explore our latest laptops and notebooks.</p>
     }
     @case ('smartphones') {
-      <p>Explore our latest smartphones and tablets.</p>
+      <p>Explore our latest smartphones and 5G devices.</p>
     }
-    @case ('gaming') {
-      <p>Discover gaming products.</p>
+    @case ('tablets') {
+      <p>Discover versatile tablets for work and entertainment.</p>
     }
-    @case ('accessories') {
-      <p>Find accessories for your devices.</p>
-    }
-    @case ('home appliances') {
-      <p>Explore home appliances.</p>
+    @case ('mobile-accessories') {
+      <p>Find headphones, smart watches, chargers, and mobile accessories.</p>
     }
     @default {
-      <p>Browse our products in this category.</p>
+      <p>Browse our electronics products in this category.</p>
     }
   }
 </div>
 
-@if (filteredProducts.length === 0) {
+@if (isLoading) {
+  <p class="loading-msg">Loading {{ selectedCategory }}...</p>
+} @else if (errorMessage) {
+  <p class="error-msg">{{ errorMessage }}</p>
+} @else if (filteredProducts.length === 0) {
   <p class="empty-msg">No products are available in {{ selectedCategory | titlecase }}.</p>
 } @else {
   <div class="products-grid">
     @for (product of filteredProducts; track product.id) {
       <div class="product-card">
-        <img [src]="product.image" [alt]="product.name" />
-        <h3>{{ product.name | titlecase }}</h3>
-        <p class="price">{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
-        <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+        <img [src]="product.thumbnail" [alt]="product.title" />
+        <h3>{{ product.title }}</h3>
+        <p class="brand">{{ product.brand || 'Electronics' }} · Rating: {{ product.rating | number:'1.1-2' }}/5</p>
+        <p class="price">{{ getFinalPrice(product) | currency:'USD':'symbol':'1.2-2' }}</p>
+        @if (product.discountPercentage > 0) {
+          <p class="discount-badge">{{ product.discountPercentage | number:'1.0-1' }}% OFF</p>
+        }
+        <div class="card-actions">
+          <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+          <button
+            type="button"
+            class="btn btn-cart"
+            (click)="addToCart(product)"
+            [disabled]="product.stock === 0"
+          >
+            Add to Cart
+          </button>
+        </div>
       </div>
     }
   </div>

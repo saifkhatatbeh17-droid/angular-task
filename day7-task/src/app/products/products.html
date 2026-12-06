@@ -1,43 +1,60 @@
-<h1>All Products</h1>
+<h1>Electronics Products</h1>
 
-<div class="products-grid">
-  @for (product of products; track product.id) {
-    <div
-      class="product-card"
-      [ngClass]="{
-        'available-card': product.isAvailable,
-        'unavailable-card': !product.isAvailable,
-        'discount-card': product.discount > 0
-      }"
-    >
-      <img [src]="product.image" [alt]="product.name" />
+@if (isLoading) {
+  <p class="loading-msg">Loading electronics products...</p>
+} @else if (errorMessage) {
+  <p class="error-msg">{{ errorMessage }}</p>
+} @else {
+  <div class="products-grid">
+    @for (product of products; track product.id) {
+      <div
+        class="product-card"
+        [ngClass]="{
+          'available-card': product.stock > 0,
+          'unavailable-card': product.stock === 0,
+          'discount-card': product.discountPercentage > 0
+        }"
+      >
+        <img [src]="product.thumbnail" [alt]="product.title" />
 
-      <h3>{{ product.name | uppercase }}</h3>
-      <p class="category">{{ product.category | titlecase }}</p>
-      <p class="desc">{{ product.description | slice:0:60 }}...</p>
+        <h3>{{ product.title }}</h3>
+        <p class="category">Category: {{ product.category | titlecase }}</p>
+        <p class="brand">Brand: {{ product.brand || 'Generic' }}</p>
+        <p class="rating">Rating: {{ product.rating | number:'1.1-2' }} / 5</p>
 
-      <p class="price">Price: {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
-      <p class="final-num">Final: {{ getFinalPrice(product) | number:'1.2-2' }} JOD</p>
+        <p class="price">Price: {{ product.price | currency:'USD':'symbol':'1.2-2' }}</p>
+        <p class="final-num">Final Price: {{ getFinalPrice(product) | currency:'USD':'symbol':'1.2-2' }}</p>
 
-      @if (product.isAvailable) {
-        <p class="status-available">Available</p>
-      } @else {
-        <p class="status-out">Out of Stock</p>
-      }
+        @if (product.stock > 0) {
+          <p class="status-available">In Stock ({{ product.stock }})</p>
+        } @else {
+          <p class="status-out">Out of Stock</p>
+        }
 
-      @if (product.discount > 0) {
-        <p
-          class="discount-label"
-          [ngClass]="{
-            'high-discount': product.discount >= 0.2,
-            'normal-discount': product.discount < 0.2
-          }"
-        >
-          Special Offer: {{ product.discount | percent }} OFF
-        </p>
-      }
+        @if (product.discountPercentage > 0) {
+          <p
+            class="discount-label"
+            [ngClass]="{
+              'high-discount': product.discountPercentage >= 15,
+              'normal-discount': product.discountPercentage < 15
+            }"
+          >
+            {{ product.discountPercentage | number:'1.0-1' }}% OFF
+          </p>
+        }
 
-      <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
-    </div>
-  }
-</div>
+        <div class="card-actions">
+          <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+          <button
+            type="button"
+            class="btn btn-cart"
+            (click)="addToCart(product)"
+            [disabled]="product.stock === 0"
+          >
+            {{ addedProductId === product.id ? 'Added!' : 'Add to Cart' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}

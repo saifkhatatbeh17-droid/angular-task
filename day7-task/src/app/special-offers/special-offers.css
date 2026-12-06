@@ -63,3 +63,33 @@ h1 {
   color: white;
   border-radius: 4px;
 }
+
+
+.card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-cart {
+  background-color: #198754;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-cart:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.loading-msg,
+.error-msg {
+  text-align: center;
+  padding: 20px;
+}
+
+.error-msg {
+  color: #dc3545;
+}

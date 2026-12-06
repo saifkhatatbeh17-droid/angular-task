@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { CartService } from './services/cart.service';
 
 @Component({
   selector: 'app-root',
@@ -6,6 +7,20 @@ import { Component } from '@angular/core';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
+export class App implements OnInit {
   storeName = 'ElectroShop';
+  cartCount = 0;
+
+  constructor(
+    private cartService: CartService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.cartCount = this.cartService.getTotalQuantity();
+    this.cartService.items$.subscribe(() => {
+      this.cartCount = this.cartService.getTotalQuantity();
+      this.cdr.markForCheck();
+    });
+  }
 }

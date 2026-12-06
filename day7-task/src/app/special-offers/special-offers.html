@@ -1,17 +1,31 @@
 <h1>Special Offers</h1>
 
-@if (offerProducts.length === 0) {
+@if (isLoading) {
+  <p class="loading-msg">Loading special offers...</p>
+} @else if (errorMessage) {
+  <p class="error-msg">{{ errorMessage }}</p>
+} @else if (offerProducts.length === 0) {
   <p class="no-offers">No special offers are available right now.</p>
 } @else {
   <div class="offers-grid">
-    @for (product of offerProducts | slice:0:6; track product.id) {
+    @for (product of offerProducts; track product.id) {
       <div class="offer-card">
-        <span class="badge">{{ product.discount | percent }} OFF</span>
-        <img [src]="product.image" [alt]="product.name" />
-        <h3>{{ product.name | titlecase }}</h3>
-        <p class="old-price">Original: {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
-        <p class="final-price">Final: {{ getFinalPrice(product) | currency:'JOD':'code':'1.2-2' }}</p>
-        <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+        <span class="badge">{{ product.discountPercentage | number:'1.0-1' }}% OFF</span>
+        <img [src]="product.thumbnail" [alt]="product.title" />
+        <h3>{{ product.title }}</h3>
+        <p class="old-price">Original: {{ product.price | currency:'USD':'symbol':'1.2-2' }}</p>
+        <p class="final-price">Discounted: {{ getFinalPrice(product) | currency:'USD':'symbol':'1.2-2' }}</p>
+        <div class="card-actions">
+          <a [routerLink]="['/products', product.id]" class="btn">View Details</a>
+          <button
+            type="button"
+            class="btn btn-cart"
+            (click)="addToCart(product)"
+            [disabled]="product.stock === 0"
+          >
+            Add to Cart
+          </button>
+        </div>
       </div>
     }
   </div>

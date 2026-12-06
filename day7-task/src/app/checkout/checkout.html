@@ -1,0 +1,78 @@
+<h1>Place an Order</h1>
+
+@if (items.length === 0) {
+  <div class="empty-checkout">
+    <p>Your cart is empty. Add electronics products before checking out.</p>
+    <a routerLink="/products" class="btn">Browse Electronics</a>
+  </div>
+} @else {
+  <div class="checkout-layout">
+    <form [formGroup]="checkoutForm" (ngSubmit)="submitOrder()" class="checkout-form">
+      <h2>Customer & Delivery Information</h2>
+
+      <div class="form-group">
+        <label for="customerName">Customer Name</label>
+        <input id="customerName" type="text" formControlName="customerName" placeholder="John Doe" />
+        @if (checkoutForm.get('customerName')?.touched && checkoutForm.get('customerName')?.invalid) {
+          <span class="field-error">Please enter your full name.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="john@example.com" />
+        @if (checkoutForm.get('email')?.touched && checkoutForm.get('email')?.invalid) {
+          <span class="field-error">Please enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number</label>
+        <input id="phoneNumber" type="tel" formControlName="phoneNumber" placeholder="+1 555 123 4567" />
+        @if (checkoutForm.get('phoneNumber')?.touched && checkoutForm.get('phoneNumber')?.invalid) {
+          <span class="field-error">Please enter a valid phone number.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="deliveryAddress">Delivery Address</label>
+        <textarea
+          id="deliveryAddress"
+          rows="3"
+          formControlName="deliveryAddress"
+          placeholder="123 Main St, City, Country"
+        ></textarea>
+        @if (
+          checkoutForm.get('deliveryAddress')?.touched &&
+          checkoutForm.get('deliveryAddress')?.invalid
+        ) {
+          <span class="field-error">Please enter your delivery address.</span>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-msg">{{ errorMessage }}</p>
+      }
+
+      <button type="submit" class="btn btn-confirm" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Submitting Order...' : 'Confirm Order' }}
+      </button>
+    </form>
+
+    <div class="order-summary">
+      <h2>Selected Products</h2>
+      <ul class="summary-list">
+        @for (item of items; track item.product.id) {
+          <li>
+            <span>{{ item.product.title }} × {{ item.quantity }}</span>
+            <strong>{{ getItemSubtotal(item) | currency:'USD':'symbol':'1.2-2' }}</strong>
+          </li>
+        }
+      </ul>
+      <div class="summary-total">
+        <span>Total Price</span>
+        <strong>{{ totalPrice | currency:'USD':'symbol':'1.2-2' }}</strong>
+      </div>
+    </div>
+  </div>
+}

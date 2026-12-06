@@ -1,30 +1,105 @@
-@if (product) {
+@if (isLoading) {
+  <p class="loading-msg">Loading product details...</p>
+} @else if (product) {
   <div class="details-card">
-    <img [src]="product.image" [alt]="product.name" />
+    <div class="details-header">
+      <img [src]="product.images[0] || product.thumbnail" [alt]="product.title" />
 
-    <h1>{{ product.name | titlecase }}</h1>
-    <p class="category">Category: {{ product.category | titlecase }}</p>
-    <p class="desc">{{ product.description | slice:0:120 }}</p>
+      <div class="details-info">
+        <h1>{{ product.title }}</h1>
+        <p class="brand">Brand: <strong>{{ product.brand || 'Generic' }}</strong></p>
+        <p class="category">Category: <strong>{{ product.category | titlecase }}</strong></p>
+        <p class="rating">Rating: <strong>{{ product.rating | number:'1.1-2' }} / 5</strong></p>
+        <p class="desc">{{ product.description }}</p>
 
-    <div class="price-box">
-      <p>Original Price: <strong>{{ product.price | currency:'JOD':'code':'1.2-2' }}</strong></p>
-      <p>Discount: <strong>{{ product.discount | percent }}</strong></p>
-      <p>You Save: <strong>{{ savings | number:'1.2-2' }} JOD</strong></p>
-      <p class="final-price">Final Price: <strong>{{ finalPrice | currency:'JOD':'code':'1.2-2' }}</strong></p>
+        <div class="price-box">
+          @if (product.discountPercentage > 0) {
+            <p>
+              Original Price:
+              <strong class="old-price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+            </p>
+            <p>Discount: <strong>{{ product.discountPercentage | number:'1.0-2' }}%</strong></p>
+            <p>You Save: <strong>{{ savings | currency:'USD':'symbol':'1.2-2' }}</strong></p>
+            <p class="final-price">
+              Discounted Price: <strong>{{ finalPrice | currency:'USD':'symbol':'1.2-2' }}</strong>
+            </p>
+          } @else {
+            <p class="final-price">
+              Price: <strong>{{ product.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+            </p>
+          }
+        </div>
+
+        @if (product.stock > 0) {
+          <p class="available">
+            Status: {{ product.availabilityStatus || 'In Stock' }} — Available Stock:
+            <strong>{{ product.stock }}</strong>
+          </p>
+        } @else {
+          <p class="out">Status: Out of Stock (0 available)</p>
+        }
+
+        <div class="purchase-controls">
+          <label for="qty-input">Quantity:</label>
+          <input
+            id="qty-input"
+            type="number"
+            min="1"
+            [max]="product.stock || 1"
+            [(ngModel)]="quantity"
+          />
+          <button
+            type="button"
+            class="btn btn-cart"
+            (click)="addToCart()"
+            [disabled]="product.stock === 0"
+          >
+            {{ addedToCart ? 'Added to Cart!' : 'Add to Cart' }}
+          </button>
+          <a routerLink="/cart" class="btn btn-secondary">View Cart</a>
+        </div>
+      </div>
     </div>
 
-    @if (product.isAvailable) {
-      <p class="available">Status: Available</p>
-    } @else {
-      <p class="out">Status: Out of Stock</p>
-    }
+    <div class="specs-box">
+      <h2>Technical Specifications</h2>
+      <ul class="specs-list">
+        @if (product.sku) {
+          <li><span>SKU</span><strong>{{ product.sku }}</strong></li>
+        }
+        @if (product.weight !== undefined) {
+          <li><span>Weight</span><strong>{{ product.weight }} g</strong></li>
+        }
+        @if (product.dimensions) {
+          <li>
+            <span>Dimensions (W × H × D)</span>
+            <strong>
+              {{ product.dimensions.width }} × {{ product.dimensions.height }} ×
+              {{ product.dimensions.depth }} cm
+            </strong>
+          </li>
+        }
+        @if (product.warrantyInformation) {
+          <li><span>Warranty</span><strong>{{ product.warrantyInformation }}</strong></li>
+        }
+        @if (product.shippingInformation) {
+          <li><span>Shipping</span><strong>{{ product.shippingInformation }}</strong></li>
+        }
+        @if (product.returnPolicy) {
+          <li><span>Return Policy</span><strong>{{ product.returnPolicy }}</strong></li>
+        }
+        @if (product.minimumOrderQuantity) {
+          <li><span>Min. Order Quantity</span><strong>{{ product.minimumOrderQuantity }}</strong></li>
+        }
+      </ul>
+    </div>
 
     <a routerLink="/products" class="btn">Back to Products</a>
   </div>
 } @else {
   <div class="not-found">
     <h2>Product Not Found</h2>
-    <p>Sorry, this product does not exist.</p>
+    <p>{{ errorMessage || 'Sorry, this product does not exist.' }}</p>
     <a routerLink="/products" class="btn">Back to Products</a>
   </div>
 }

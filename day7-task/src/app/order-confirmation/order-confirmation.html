@@ -1,0 +1,44 @@
+@if (confirmation) {
+  <div class="confirmation-card">
+    <div class="success-banner">
+      <h1>Order Confirmed!</h1>
+      <p>Thank you for your purchase. Your electronics order has been submitted successfully.</p>
+    </div>
+
+    <div class="confirmation-details">
+      <p><strong>Order ID:</strong> #{{ confirmation.orderId }}</p>
+      <p><strong>Customer Name:</strong> {{ confirmation.customerName }}</p>
+      <p><strong>Email:</strong> {{ confirmation.email }}</p>
+      <p><strong>Phone Number:</strong> {{ confirmation.phoneNumber }}</p>
+      <p><strong>Delivery Address:</strong> {{ confirmation.deliveryAddress }}</p>
+    </div>
+
+    <h2>Ordered Products</h2>
+    <ul class="ordered-items">
+      @for (item of confirmation.items; track item.product.id) {
+        <li>
+          <span>{{ item.product.title }} — Qty: {{ item.quantity }}</span>
+          <strong>
+            {{
+              getItemSubtotal(item.product.price, item.product.discountPercentage, item.quantity)
+                | currency:'USD':'symbol':'1.2-2'
+            }}
+          </strong>
+        </li>
+      }
+    </ul>
+
+    <div class="confirmation-total">
+      <span>Total Amount:</span>
+      <strong>{{ confirmation.totalAmount | currency:'USD':'symbol':'1.2-2' }}</strong>
+    </div>
+
+    <a routerLink="/products" class="btn">Continue Shopping</a>
+  </div>
+} @else {
+  <div class="no-order">
+    <h2>No Recent Order Found</h2>
+    <p>Place an order from your shopping cart to see your confirmation details.</p>
+    <a routerLink="/products" class="btn">Browse Electronics</a>
+  </div>
+}

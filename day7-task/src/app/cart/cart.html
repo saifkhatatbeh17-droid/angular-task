@@ -1,0 +1,63 @@
+<h1>Shopping Cart</h1>
+
+@if (items.length === 0) {
+  <div class="empty-cart">
+    <p>Your shopping cart is currently empty.</p>
+    <a routerLink="/products" class="btn">Browse Electronics</a>
+  </div>
+} @else {
+  <div class="cart-container">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of items; track item.product.id) {
+          <tr>
+            <td class="product-cell">
+              <img [src]="item.product.thumbnail" [alt]="item.product.title" />
+              <div>
+                <a [routerLink]="['/products', item.product.id]" class="product-link">
+                  {{ item.product.title }}
+                </a>
+                <p class="product-meta">{{ item.product.brand || 'Electronics' }}</p>
+              </div>
+            </td>
+            <td>{{ getUnitPrice(item) | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" (click)="decreaseQty(item)">-</button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <button type="button" class="qty-btn" (click)="increaseQty(item)">+</button>
+              </div>
+            </td>
+            <td class="subtotal">{{ getSubtotal(item) | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td>
+              <button type="button" class="btn-remove" (click)="removeItem(item.product.id)">
+                Remove
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <div class="summary-total">
+        <span>Grand Total:</span>
+        <strong>{{ getGrandTotal() | currency:'USD':'symbol':'1.2-2' }}</strong>
+      </div>
+      <div class="summary-actions">
+        <button type="button" class="btn btn-clear" (click)="clearCart()">Clear Cart</button>
+        <a routerLink="/products" class="btn btn-secondary">Continue Shopping</a>
+        <a routerLink="/checkout" class="btn btn-checkout">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+}
