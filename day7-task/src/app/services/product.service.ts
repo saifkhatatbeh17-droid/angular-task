@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
-import { DummyJsonProductsResponse, Product } from '../models/product.model';
+import { Observable, map, of, tap } from 'rxjs';
+import {
+  DeletedProductResponse,
+  DummyJsonProductsResponse,
+  Product,
+  ProductUpdatePayload,
+} from '../models/product.model';
 
 export interface CategoryOption {
   slug: string;
@@ -22,6 +27,9 @@ export class ProductService {
   ];
 
   private readonly electronicsCategorySlugs = this.electronicsCategories.map((c) => c.slug);
+  private managedProducts: Product[] | null = null;
+  private updatedProducts = new Map<number, Product>();
+  private deletedProductIds = new Set<number>();
 
   constructor(private http: HttpClient) {}
 
@@ -37,8 +45,55 @@ export class ProductService {
       );
   }
 
+  getManagedProducts(forceRefresh = false): Observable<Product[]> {
+    if (this.managedProducts && !forceRefresh) {
+      return of([...this.managedProducts]);
+    }
+
+    return this.getProducts().pipe(
+      map((products) =>
+        products
+          .filter((product) => !this.deletedProductIds.has(product.id))
+          .map((product) => this.updatedProducts.get(product.id) ?? product)
+      ),
+      tap((products) => {
+        this.managedProducts = products;
+      })
+    );
+  }
+
   getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.apiUrl}/${id}`);
+    return this.http
+      .get<Product>(`${this.apiUrl}/${id}`)
+      .pipe(map((product) => this.updatedProducts.get(id) ?? product));
+  }
+
+  updateProduct(id: number, payload: ProductUpdatePayload): Observable<Product> {
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, payload).pipe(
+      map((response) => ({
+        ...response,
+        ...payload,
+        id: response.id ?? id,
+      })),
+      tap((updated) => {
+        this.updatedProducts.set(id, updated);
+        if (this.managedProducts) {
+          this.managedProducts = this.managedProducts.map((p) => (p.id === id ? updated : p));
+        }
+      })
+    );
+  }
+
+  deleteProduct(id: number): Observable<DeletedProductResponse> {
+    return this.http.delete<DeletedProductResponse>(`${this.apiUrl}/${id}`).pipe(
+      tap(() => {
+        this.deletedProductIds.add(id);
+        this.updatedProducts.delete(id);
+        if (this.managedProducts) {
+          this.managedProducts = this.managedProducts.filter((p) => p.id !== id);
+        }
+      })
+    );
   }
 
   getProductsByCategory(category: string): Observable<Product[]> {

@@ -16,6 +16,8 @@ import { CartComponent } from './cart/cart';
 import { CheckoutComponent } from './checkout/checkout';
 import { OrderConfirmationComponent } from './order-confirmation/order-confirmation';
 import { NotFoundComponent } from './not-found/not-found';
+import { ProductManagementComponent } from './product-management/product-management';
+import { EditProductComponent } from './edit-product/edit-product';
 import { ProductService } from './services/product.service';
 import { CartService } from './services/cart.service';
 import { Product } from './models/product.model';
@@ -101,6 +103,8 @@ describe('ElectroShop Electronics Store', () => {
         CheckoutComponent,
         OrderConfirmationComponent,
         NotFoundComponent,
+        ProductManagementComponent,
+        EditProductComponent,
       ],
       providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
@@ -140,6 +144,7 @@ describe('ElectroShop Electronics Store', () => {
     expect(navbar).toContain('Products');
     expect(navbar).toContain('Categories');
     expect(navbar).toContain('Special Offers');
+    expect(navbar).toContain('Product Management');
     expect(navbar).toContain('Cart (0)');
 
     cartService.addToCart(mockProducts[1], 2);
@@ -271,5 +276,102 @@ describe('ElectroShop Electronics Store', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/bad-url', NotFoundComponent);
     expect(harness.routeNativeElement?.textContent).toContain('Page Not Found');
+  });
+
+  it('should display products in Product Management table with Edit and Delete actions', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/product-management', ProductManagementComponent);
+
+    const req = httpMock.expectOne('https://dummyjson.com/products?limit=0');
+    expect(req.request.method).toBe('GET');
+    req.flush({ products: mockProducts, total: 4, skip: 0, limit: 0 });
+    harness.detectChanges();
+
+    const el = harness.routeNativeElement!;
+    const rows = el.querySelectorAll('tbody tr');
+    expect(rows.length).toBe(3);
+    expect(el.textContent).toContain('#78');
+    expect(el.textContent).toContain('Apple MacBook Pro 14 Inch Space Grey');
+    expect(el.textContent).toContain('Edit Product');
+    expect(el.textContent).toContain('Delete Product');
+  });
+
+  it('should load product by ID, populate edit form, and update via PUT /products/:id', async () => {
+    const harness = await RouterTestingHarness.create();
+    const component = await harness.navigateByUrl(
+      '/product-management/edit/78',
+      EditProductComponent
+    );
+
+    const getReq = httpMock.expectOne('https://dummyjson.com/products/78');
+    expect(getReq.request.method).toBe('GET');
+    getReq.flush(mockProducts[0]);
+    harness.detectChanges();
+
+    expect(component.editForm.value.title).toBe('Apple MacBook Pro 14 Inch Space Grey');
+    expect(component.editForm.value.price).toBe(1999.99);
+    expect(component.editForm.value.stock).toBe(15);
+
+    component.editForm.patchValue({
+      title: 'MacBook Pro 14 M3',
+      price: 1799.99,
+      stock: 20,
+    });
+
+    component.onSubmit();
+
+    const putReq = httpMock.expectOne('https://dummyjson.com/products/78');
+    expect(putReq.request.method).toBe('PUT');
+    expect(putReq.request.body.title).toBe('MacBook Pro 14 M3');
+    expect(putReq.request.body.price).toBe(1799.99);
+
+    putReq.flush({
+      ...mockProducts[0],
+      title: 'MacBook Pro 14 M3',
+      price: 1799.99,
+      stock: 20,
+    });
+    harness.detectChanges();
+
+    const text = harness.routeNativeElement?.textContent ?? '';
+    expect(text).toContain('updated successfully');
+    expect(text).toContain('MacBook Pro 14 M3');
+    expect(text).toContain('1,799.99');
+  });
+
+  it('should confirm and delete a product via DELETE /products/:id and remove it from list', async () => {
+    const harness = await RouterTestingHarness.create();
+    const component = await harness.navigateByUrl(
+      '/product-management',
+      ProductManagementComponent
+    );
+
+    const getReq = httpMock.expectOne('https://dummyjson.com/products?limit=0');
+    getReq.flush({ products: mockProducts, total: 4, skip: 0, limit: 0 });
+    harness.detectChanges();
+
+    component.requestDelete(mockProducts[0]);
+    harness.detectChanges();
+
+    const el = harness.routeNativeElement!;
+    expect(el.textContent).toContain('Confirm Product Deletion');
+    expect(el.textContent).toContain('Apple MacBook Pro 14 Inch Space Grey');
+
+    component.confirmDelete();
+
+    const deleteReq = httpMock.expectOne('https://dummyjson.com/products/78');
+    expect(deleteReq.request.method).toBe('DELETE');
+    deleteReq.flush({
+      ...mockProducts[0],
+      isDeleted: true,
+      deletedOn: '2026-12-07T19:00:00.000Z',
+    });
+    harness.detectChanges();
+
+    expect(el.textContent).toContain('was deleted successfully');
+    expect(el.querySelectorAll('tbody tr').length).toBe(2);
+    expect(el.querySelector('tbody')?.textContent).not.toContain(
+      'Apple MacBook Pro 14 Inch Space Grey'
+    );
   });
 });

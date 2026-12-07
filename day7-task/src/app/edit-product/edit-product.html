@@ -1,0 +1,148 @@
+<div class="edit-header">
+  <div>
+    <h1>Edit Product</h1>
+    @if (product) {
+      <p class="subtitle">Updating Product ID: #{{ product.id }}</p>
+    }
+  </div>
+  <a routerLink="/product-management" class="btn btn-back">Back to Product Management</a>
+</div>
+
+@if (isLoading) {
+  <p class="status-msg">Loading product information...</p>
+} @else if (errorMessage && !product) {
+  <div class="alert alert-error" role="alert">{{ errorMessage }}</div>
+} @else {
+  @if (successMessage) {
+    <div class="alert alert-success" role="status">
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-error" role="alert">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <div class="edit-layout">
+    <form [formGroup]="editForm" (ngSubmit)="onSubmit()" class="edit-form">
+      <h2>Product Information</h2>
+
+      <div class="form-group">
+        <label for="title">Product Name</label>
+        <input id="title" type="text" formControlName="title" placeholder="Enter product name" />
+        @if (editForm.get('title')?.touched && editForm.get('title')?.invalid) {
+          <span class="field-error">Product Name is required (min 2 characters).</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          rows="4"
+          formControlName="description"
+          placeholder="Enter product description"
+        ></textarea>
+        @if (editForm.get('description')?.touched && editForm.get('description')?.invalid) {
+          <span class="field-error">Description is required (min 5 characters).</span>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="brand">Brand</label>
+          <input id="brand" type="text" formControlName="brand" placeholder="Enter brand" />
+          @if (editForm.get('brand')?.touched && editForm.get('brand')?.invalid) {
+            <span class="field-error">Brand is required.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input id="category" type="text" formControlName="category" placeholder="Enter category" />
+          @if (editForm.get('category')?.touched && editForm.get('category')?.invalid) {
+            <span class="field-error">Category is required.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price">Price ($)</label>
+          <input id="price" type="number" step="0.01" min="0" formControlName="price" />
+          @if (editForm.get('price')?.touched && editForm.get('price')?.invalid) {
+            <span class="field-error">Price must be 0 or greater.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="stock">Stock Quantity</label>
+          <input id="stock" type="number" min="0" formControlName="stock" />
+          @if (editForm.get('stock')?.touched && editForm.get('stock')?.invalid) {
+            <span class="field-error">Stock Quantity must be 0 or greater.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="discountPercentage">Discount Percentage (%)</label>
+          <input
+            id="discountPercentage"
+            type="number"
+            step="0.01"
+            min="0"
+            max="100"
+            formControlName="discountPercentage"
+          />
+          @if (
+            editForm.get('discountPercentage')?.touched &&
+            editForm.get('discountPercentage')?.invalid
+          ) {
+            <span class="field-error">Discount must be between 0 and 100.</span>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="thumbnail">Product Image (Image URL)</label>
+        <input
+          id="thumbnail"
+          type="text"
+          formControlName="thumbnail"
+          placeholder="https://example.com/image.png"
+        />
+        @if (editForm.get('thumbnail')?.touched && editForm.get('thumbnail')?.invalid) {
+          <span class="field-error">Product Image URL is required.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-update" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Updating Product...' : 'Update Product' }}
+      </button>
+    </form>
+
+    <div class="preview-panel">
+      <h2>{{ updatedProduct ? 'Updated Product Information' : 'Current Product Preview' }}</h2>
+      @if (product) {
+        <div class="preview-card">
+          <img
+            [src]="editForm.get('thumbnail')?.value || product.thumbnail"
+            [alt]="editForm.get('title')?.value || product.title"
+            class="preview-img"
+          />
+          <h3>{{ product.title }}</h3>
+          <p class="preview-meta">
+            <strong>ID:</strong> #{{ product.id }}<br />
+            <strong>Brand:</strong> {{ product.brand || 'N/A' }}<br />
+            <strong>Category:</strong> {{ product.category }}<br />
+            <strong>Price:</strong> {{ product.price | currency: 'USD' : 'symbol' : '1.2-2' }}<br />
+            <strong>Discount:</strong> {{ product.discountPercentage }}%<br />
+            <strong>Stock Quantity:</strong> {{ product.stock }}
+          </p>
+          <p class="preview-desc">{{ product.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+}

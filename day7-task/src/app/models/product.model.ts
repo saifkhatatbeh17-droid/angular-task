@@ -33,3 +33,19 @@ export interface DummyJsonProductsResponse {
   skip: number;
   limit: number;
 }
+
+export interface ProductUpdatePayload {
+  title: string;
+  description: string;
+  price: number;
+  brand: string;
+  category: string;
+  stock: number;
+  discountPercentage: number;
+  thumbnail: string;
+}
+
+export interface DeletedProductResponse extends Product {
+  isDeleted: boolean;
+  deletedOn: string;
+}

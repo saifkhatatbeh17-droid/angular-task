@@ -1,0 +1,105 @@
+<div class="management-header">
+  <div>
+    <h1>Product Management</h1>
+    <p class="subtitle">Manage electronics store inventory: edit details or remove products.</p>
+  </div>
+  <button type="button" class="btn btn-refresh" (click)="loadProducts(true)" [disabled]="isLoading">
+    Refresh from API
+  </button>
+</div>
+
+@if (successMessage) {
+  <div class="alert alert-success" role="status">
+    {{ successMessage }}
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="alert alert-error" role="alert">
+    {{ errorMessage }}
+  </div>
+}
+
+@if (productPendingDelete) {
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title">
+    <h2 id="delete-confirm-title">Confirm Product Deletion</h2>
+    <p>
+      Are you sure you want to delete
+      <strong>{{ productPendingDelete.title }}</strong>
+      (ID: #{{ productPendingDelete.id }})?
+    </p>
+    <div class="confirm-actions">
+      <button
+        type="button"
+        class="btn btn-danger"
+        (click)="confirmDelete()"
+        [disabled]="isDeleting"
+      >
+        {{ isDeleting ? 'Deleting...' : 'Confirm Delete' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancelDelete()" [disabled]="isDeleting">
+        Cancel
+      </button>
+    </div>
+  </div>
+}
+
+@if (isLoading) {
+  <p class="status-msg">Loading products...</p>
+} @else if (products.length === 0) {
+  <p class="status-msg">No products available.</p>
+} @else {
+  <div class="table-wrapper">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Product Image</th>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Brand</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock Quantity</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track product.id) {
+          <tr>
+            <td>
+              <img
+                [src]="product.thumbnail"
+                [alt]="product.title"
+                class="product-thumb"
+              />
+            </td>
+            <td>#{{ product.id }}</td>
+            <td class="product-name">{{ product.title }}</td>
+            <td>{{ product.brand || 'N/A' }}</td>
+            <td><span class="category-badge">{{ product.category }}</span></td>
+            <td class="price-cell">{{ product.price | currency: 'USD' : 'symbol' : '1.2-2' }}</td>
+            <td>
+              <span [class.low-stock]="product.stock <= 5">{{ product.stock }}</span>
+            </td>
+            <td class="actions-cell">
+              <button
+                type="button"
+                class="btn btn-edit"
+                (click)="editProduct(product.id)"
+              >
+                Edit Product
+              </button>
+              <button
+                type="button"
+                class="btn btn-delete"
+                (click)="requestDelete(product)"
+              >
+                Delete Product
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

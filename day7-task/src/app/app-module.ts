@@ -14,6 +14,8 @@ import { CartComponent } from './cart/cart';
 import { CheckoutComponent } from './checkout/checkout';
 import { OrderConfirmationComponent } from './order-confirmation/order-confirmation';
 import { NotFoundComponent } from './not-found/not-found';
+import { ProductManagementComponent } from './product-management/product-management';
+import { EditProductComponent } from './edit-product/edit-product';
 
 @NgModule({
   declarations: [
@@ -27,6 +29,8 @@ import { NotFoundComponent } from './not-found/not-found';
     CheckoutComponent,
     OrderConfirmationComponent,
     NotFoundComponent,
+    ProductManagementComponent,
+    EditProductComponent,
   ],
   imports: [BrowserModule, FormsModule, ReactiveFormsModule, AppRoutingModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],

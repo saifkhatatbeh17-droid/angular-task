@@ -1,0 +1,181 @@
+.management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.management-header h1 {
+  margin: 0 0 4px 0;
+}
+
+.subtitle {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #a8dab5;
+}
+
+.alert-error {
+  background-color: #fce8e6;
+  color: #c5221f;
+  border: 1px solid #f6aea9;
+}
+
+.confirm-box {
+  background-color: #fff8e1;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.confirm-box h2 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: #92400e;
+}
+
+.confirm-box p {
+  margin: 0 0 12px 0;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.products-table th,
+.products-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.products-table th {
+  background-color: #f8fafc;
+  color: #374151;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.products-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.product-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 4px;
+  background-color: #fafafa;
+  border: 1px solid #eee;
+}
+
+.product-name {
+  font-weight: 600;
+  max-width: 220px;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background-color: #e8f0fe;
+  color: #1967d2;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.price-cell {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.low-stock {
+  color: #c5221f;
+  font-weight: bold;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.btn {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-refresh {
+  background-color: #1a73e8;
+  color: white;
+}
+
+.btn-edit {
+  background-color: #1a73e8;
+  color: white;
+  margin-right: 8px;
+}
+
+.btn-edit:hover {
+  background-color: #1557b0;
+}
+
+.btn-delete,
+.btn-danger {
+  background-color: #d93025;
+  color: white;
+}
+
+.btn-delete:hover,
+.btn-danger:hover {
+  background-color: #b3261e;
+}
+
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.status-msg {
+  text-align: center;
+  padding: 24px;
+  color: #555;
+}

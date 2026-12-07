@@ -9,6 +9,8 @@ import { CartComponent } from './cart/cart';
 import { CheckoutComponent } from './checkout/checkout';
 import { OrderConfirmationComponent } from './order-confirmation/order-confirmation';
 import { NotFoundComponent } from './not-found/not-found';
+import { ProductManagementComponent } from './product-management/product-management';
+import { EditProductComponent } from './edit-product/edit-product';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -17,6 +19,8 @@ export const routes: Routes = [
   { path: 'categories', component: CategoriesComponent },
   { path: 'products/:id', component: ProductDetailsComponent },
   { path: 'special-offers', component: SpecialOffersComponent },
+  { path: 'product-management', component: ProductManagementComponent },
+  { path: 'product-management/edit/:id', component: EditProductComponent },
   { path: 'cart', component: CartComponent },
   { path: 'checkout', component: CheckoutComponent },
   { path: 'order-confirmation', component: OrderConfirmationComponent },
